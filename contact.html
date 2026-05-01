@@ -1,15 +1,9 @@
-<?php session_start(); require("common/headers.php");
-$str = random_bytes(24).$_SERVER["HTTP_USER_AGENT"];
-$str = hash("sha256", $str);
-$csrf_token = base64_encode($str.time());
-$_SESSION["plotwhispercsrftoken"] = $csrf_token;
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlotWhisper | Disclaimer</title>
+    <title>PlotWhisper | Contact Us</title>
 
     <link rel="icon" type="image/png" href="icons/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
@@ -33,9 +27,22 @@ $_SESSION["plotwhispercsrftoken"] = $csrf_token;
 
     <div class="content-box memos">
         <h1>Contact Us</h1>
-        <div>E-mail: naim@amz.com.my</div>
-        <div>WhatsApp: +6011-2088 4110</div>
-        <div>TikTok: @amz.it.solutions</div>
+        <form class="contactform" action="https://formsubmit.co/naim@amz.com.my" method="post">
+            <label>
+                <span>Name:</span>
+                <input type="text" name="name" placeholder="Your Name">
+            </label>
+            <label>
+                <span>Email:</span>
+                <input type="email" name="email" placeholder="Your Email">
+            </label>
+            <label>
+                <span>Message:</span>
+                <textarea name="message" placeholder="Your Message"></textarea>
+            </label>
+            <input type="hidden" name="_next" value="https://naimz82.github.io/plotwhisper/thanks.html">
+            <button type="submit">Send Message</button>
+        </form>
     </div>
     <footer>
         <span>All rights reserved &copy; 2026 - PlotWhisper (by Naim Zulkipli)</span>
